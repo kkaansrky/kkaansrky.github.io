@@ -121,6 +121,72 @@ footer { padding-top:24px; padding-bottom:32px; font-size:.875rem; line-height:1
   .text section > h2 { grid-column:1; grid-row:1/span 2 }
   .text section > h2 + * { margin-top:0 }
 }
+
+/* The game's islands float behind its page (drawn by site/islands.js). */
+.sea { position:relative }
+.isle, .skiff { position:absolute; display:block; height:auto; pointer-events:none }
+.isle { z-index:-1; animation:float 6s ease-in-out infinite alternate }
+.isles { position:relative; height:128px; margin-top:32px; margin-bottom:-24px; container-type:inline-size }
+.isles .isle:nth-child(1) { width:128px; left:50%; margin-left:-64px; top:24px }
+.isles .isle:nth-child(2) { width:104px; right:0; top:0; animation-duration:7s; animation-delay:-3s }
+.isles .isle:nth-child(3) { width:96px; left:0; top:8px; animation-duration:5s; animation-delay:-2s }
+.skiff { z-index:-1; width:28px; left:0; bottom:0; animation:sail 26s linear infinite }
+.isle.port, .isle.starboard { display:none; width:216px }
+.isle.shore { width:136px; right:16px; top:32px; animation-delay:-4s }
+@keyframes float { from { transform:translateY(-4px) rotate(-1.2deg) } to { transform:translateY(6px) rotate(1.2deg) } }
+@keyframes sail {
+  0% { transform:translate(0,0) rotate(-3deg); opacity:0 }
+  8% { opacity:1 }
+  25% { transform:translate(22cqw,-4px) rotate(3deg) }
+  50% { transform:translate(45cqw,2px) rotate(-3deg) }
+  75% { transform:translate(67cqw,-4px) rotate(3deg) }
+  92% { opacity:1 }
+  100% { transform:translate(90cqw,0) rotate(-3deg); opacity:0 }
+}
+@media (min-width:768px) {
+  .isle.shore { width:224px; left:32px; right:auto; top:136px }
+}
+@media (min-width:1024px) {
+  .isles { position:absolute; right:32px; top:0; width:45%; height:232px; margin:0 }
+  .isles .isle:nth-child(1) { width:192px; left:27%; margin-left:0; top:16px }
+  .isles .isle:nth-child(2) { width:152px; top:0 }
+  .isles .isle:nth-child(3) { width:120px; top:32px }
+  .skiff { width:40px; bottom:16px }
+}
+@media (min-width:1360px) {
+  .isle.port, .isle.starboard { display:block }
+  .isle.port { left:-104px; top:88px }
+  .isle.starboard { right:-104px; bottom:56px; animation-duration:7s; animation-delay:-3s }
+}
+
+/* Word cards fly from island to island, behind them. Each one crosses with
+   --dx and --dy, and rises by --up (or swings by --side) on the way. */
+.card { position:absolute; z-index:-2; display:grid; place-items:center; width:44px; height:54px; border-radius:8px; background:#fff5dc; color:#12363f; box-shadow:0 0 0 1px #d9c9a3,0 3px 0 #d9c9a3; font-size:.75rem; line-height:1rem; font-weight:600; pointer-events:none; opacity:0; animation:cross 14s ease-in-out infinite,arc 14s infinite,appear 14s linear infinite }
+.card.gold { background:#ffd985; box-shadow:0 0 0 1px #c98b45,0 3px 0 #c98b45 }
+.card.a { left:calc(13cqw - 22px); top:16px; --dx:36cqw; --dy:20px; --up:-32px }
+.card.b { left:calc(49cqw - 22px); top:36px; --dx:36cqw; --dy:-24px; --up:-32px; animation-delay:4.5s }
+.card.c { left:calc(85cqw - 22px); top:12px; --dx:-72cqw; --dy:4px; --up:-20px; animation-delay:9s }
+.card.d, .card.e { display:none }
+@keyframes cross { 0% { translate:0 0 } 38%,100% { translate:var(--dx) var(--dy) } }
+@keyframes arc {
+  0% { transform:rotate(-14deg) scale(.4); animation-timing-function:cubic-bezier(.3,.6,.6,1) }
+  19% { transform:translate(var(--side,0px),var(--up,0px)) rotate(6deg); animation-timing-function:cubic-bezier(.4,0,.7,.4) }
+  38%,100% { transform:rotate(16deg) scale(.4) }
+}
+@keyframes appear { 0% { opacity:0 } 4%,34% { opacity:1 } 38%,100% { opacity:0 } }
+@media (min-width:1024px) {
+  .card { width:48px; height:60px }
+  .card.a { top:48px; --dy:0px; --up:-48px }
+  .card.b { top:48px; --dy:-16px; --up:-40px }
+  .card.c { top:32px; --dy:16px; --up:-24px }
+}
+@media (min-width:1360px) {
+  .card.d, .card.e { display:grid }
+  .card.d { right:64px; top:-168px; --dx:128px; --dy:512px; --side:40px; animation-delay:2s }
+  .card.e { left:-64px; bottom:320px; --dx:72px; --dy:504px; --side:-40px; animation-delay:7s }
+}
 @media (prefers-reduced-motion:reduce) {
-  * { transition:none !important }
+  * { transition:none !important; animation:none !important }
+  .skiff { left:42% }
+  .card.a, .card.b { opacity:1; translate:calc(var(--dx) / 2) calc(var(--dy) / 2); transform:translateY(calc(var(--up) / 2)) rotate(6deg) }
 }

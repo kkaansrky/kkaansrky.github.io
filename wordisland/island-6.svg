@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 103"><style>
+.palm { animation:sway 3.6s ease-in-out infinite alternate }
+.palm + .palm, g + g .palm { animation-duration:4.4s }
+.rotor { animation:spin 14s linear infinite }
+.smoke { animation:puff 4s ease-in-out infinite alternate }
+@keyframes sway { from { transform:rotate(-3deg) } to { transform:rotate(4deg) } }
+@keyframes spin { to { transform:rotate(1turn) } }
+@keyframes puff { from { transform:translate(0,2px) } to { transform:translate(3px,-3px) } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important } }
+</style>
+  <ellipse cx="70" cy="78" rx="68" ry="24" fill="#a5f6da" opacity=".28"/>
+  <path d="M5 73Q25 50 61 57T132 68Q149 88 93 94T10 86Z" fill="#b6fff0"/>
+  <path d="M13 75Q13 46 73 53T126 81Q95 99 40 90Q12 85 13 75" fill="#bb7042"/>
+  <path d="M14 73Q27 45 72 50T126 76Q96 94 35 84Q14 81 14 73" fill="#ffd991"/>
+  <path d="M23 69Q31 45 57 49Q89 41 115 67Q97 82 56 75Z" fill="#479852"/>
+  <path d="M23 67Q34 45 61 46T114 64Q86 77 58 70Z" fill="#9ad553"/>
+  <path d="M58 66 62 24H80L86 66Z" fill="#fff3d7"/><path d="M55 26 70 11 88 26Z" fill="#db6949"/><path d="M68 67V55H76V67" fill="#225965"/>
+  <g transform="translate(71 29) rotate(32)" fill="#ffcc70" stroke="#994e32" stroke-width="2"><g class="rotor"><path d="M0 0V-27h8v19L0 0H27v8H8L0 0V27h-8V8L0 0H-27v-8h19Z"/><circle r="4" fill="#fff5c6"/></g></g>
+  <path d="M25 73q-3-13 8-10 4-13 14 0 13-2 9 10Z" fill="#22865b"/>
+  <path d="M87 73q1-12 8-7 9-15 13-1 10-3 11 8Z" fill="#2b9260"/>
+  <path d="M28 72q3-12 9-4l6-5 1 9m56 1 4-6 9 6" fill="#89cc49"/>
+  <path d="m37 79 8-1m48 4 11-2" fill="none" stroke="#fff1b5" stroke-width="3" stroke-linecap="round"/></svg>
