@@ -5,30 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelime Adası</title>
 <meta name="description" content="Kelimeleri kategorilerine taşıdığın sakin bir kart bulmacası.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="alternate" hreflang="tr" href="https://kkaansrky.github.io/wordisland">
+<link rel="alternate" hreflang="en" href="https://kkaansrky.github.io/wordisland/en">
+<meta property="og:title" content="Kelime Adası">
+<meta property="og:description" content="Kelimeleri kategorilerine taşıdığın sakin bir kart bulmacası.">
+<meta property="og:image" content="https://kkaansrky.github.io/wordisland/icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<img src="icon.png" alt="" width="88" height="88">
-<h1>Kelime Adası</h1>
-<p>Kelimeleri kategorilerine taşı, adaları birer birer aç.</p>
+<header class="wrap top">
+<nav class="lang" aria-label="Dil"><a href="index.html" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
 </header>
 <main>
-<section>
-<h2>Oyun</h2>
-<p>Kelime Adası, kartlardaki kelimeleri doğru kategoride topladığın bir bulmaca oyunudur. Türkçe ve İngilizce oynanır, internet olmadan da çalışır.</p>
+<div class="wrap hero">
+<img class="icon" src="icon.png" alt="" width="64" height="64">
+<h1>Kelime Adası</h1>
+<p>Kelimeleri kategorilerine taşı, adaları birer birer aç.</p>
+</div>
+<div class="wrap">
+<section class="project">
+<div class="copy">
+<h2>Nasıl oynanır?</h2>
+<p>Altın kartla bir kategori aç, ona ait kelimeleri topla ve hamlen bitmeden adayı tamamla.</p>
+<ul>
+<li>Türkçe ve İngilizce</li>
+<li>Adalar internet olmadan da oynanır</li>
+<li>Hesap açmak gerekmez</li>
+</ul>
+</div>
+<div class="phones">
+<img src="home-tr.webp" alt="Kelime Adası ana ekranı: gün batımında palmiyeli küçük bir ada ve Oyna düğmesi" width="780" height="1688">
+<img src="board-tr.webp" alt="Oyun tahtası: iki boş kategori yuvası ile Meyve, Kayısı ve Keman kartları" width="780" height="1688">
+</div>
 </section>
-<section id="iletisim">
+</div>
+<section class="wrap contact" id="iletisim">
 <h2>İletişim</h2>
-<p>Soru, hata bildirimi ve gizlilik istekleri için: <a href="mailto:help.wordisland@gmail.com">help.wordisland@gmail.com</a></p>
-<p>Geliştirici: K.S.</p>
-</section>
-<section lang="en">
-<h2>Word Island</h2>
-<p>A calm card puzzle about sorting words into categories, in Turkish and English. Questions and privacy requests: <a href="mailto:help.wordisland@gmail.com">help.wordisland@gmail.com</a></p>
+<ul>
+<li><a href="mailto:help.wordisland@gmail.com"><strong>Soru ve hata bildirimi</strong><span>help.wordisland@gmail.com</span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></li>
+<li><a href="gizlilik.html"><strong>Gizlilik politikası</strong><span>Hangi verileri neden kullandığımız</span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></li>
+<li><a href="veri-silme.html"><strong>Verilerimi sil</strong><span>Kaydını nasıl sildirebileceğin</span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></li>
+</ul>
 </section>
 </main>
-<nav aria-label="Sayfalar"><a href="index.html">Kelime Adası</a><a href="gizlilik.html">Gizlilik politikası</a><a href="veri-silme.html">Verilerimi sil</a><a href="privacy.html" lang="en" hreflang="en">Privacy policy</a></nav>
+<footer class="wrap">
+<nav class="pages" aria-label="Sayfalar"><a href="index.html" aria-current="page">Kelime Adası</a><a href="gizlilik.html">Gizlilik politikası</a><a href="veri-silme.html">Verilerimi sil</a></nav>
+<p>Geliştirici: K.S.</p>
+</footer>
 </body>
 </html>

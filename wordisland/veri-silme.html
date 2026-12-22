@@ -5,16 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelime Adası veri silme</title>
 <meta name="description" content="Kelime Adası oyunundaki verilerini nasıl sildirebileceğin.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<img src="icon.png" alt="" width="88" height="88">
+<header id="top" class="wrap top">
+<a class="brand" href="index.html"><img src="icon.png" alt="" width="40" height="40">Kelime Adası</a>
+<nav class="lang" aria-label="Dil / Language"><a href="veri-silme.html#top" lang="tr" hreflang="tr">Türkçe</a><a href="veri-silme.html#en" lang="en" hreflang="en">English</a></nav>
+</header>
+<div class="wrap hero">
 <h1>Verilerimi sil</h1>
 <p>Kelime Adası (Word Island) · K.S.</p>
-</header>
-<main>
+</div>
+<main class="wrap text">
 <section>
 <h2>Turnuva verim</h2>
 <p>Oyunda <strong>Ayarlar → Hakkında → Turnuva kodumu göster</strong> düğmesine bas. Kodu "Verilerimi sil" konusuyla <a href="mailto:help.wordisland@gmail.com">help.wordisland@gmail.com</a> adresine gönder. Oyun adını bilmediği için kaydını ancak bu kodla bulabiliriz. En geç 30 gün içinde siler ve sana yazarız.</p>
@@ -49,6 +53,8 @@
 </ul>
 </section>
 </main>
-<nav aria-label="Sayfalar"><a href="index.html">Kelime Adası</a><a href="gizlilik.html">Gizlilik politikası</a><a href="veri-silme.html">Verilerimi sil</a><a href="privacy.html" lang="en" hreflang="en">Privacy policy</a></nav>
+<footer class="wrap">
+<nav class="pages" aria-label="Sayfalar"><a href="index.html">Kelime Adası</a><a href="gizlilik.html">Gizlilik politikası</a><a href="veri-silme.html" aria-current="page">Verilerimi sil</a></nav>
+</footer>
 </body>
 </html>
