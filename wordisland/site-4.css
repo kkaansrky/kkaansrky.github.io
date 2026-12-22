@@ -85,6 +85,37 @@ footer { padding-top:24px; padding-bottom:32px; font-size:.875rem; line-height:1
   .contact li svg { grid-column:3; grid-row:1 }
 }
 
+/* The game speaks many languages, so its pages list them in a small window
+   that opens without a script and closes with Esc or a tap outside. */
+.languages { display:flex; align-items:center; gap:8px; min-height:44px; padding:4px 12px; border:1px solid var(--line); border-radius:16px; background:none; color:inherit; font:inherit; font-weight:500; cursor:pointer; transition:background-color .3s var(--ease) }
+.languages:hover { background:var(--hover) }
+.languages:active { transform:scale(.98) }
+.languages:focus-visible { outline-offset:0; border-radius:16px }
+.languages svg:first-child { fill:none; stroke:currentColor; stroke-width:16 }
+.languages svg:last-child { width:16px; height:16px }
+.list { width:208px; max-height:calc(100vh - 96px); overflow:auto; padding:8px; border:1px solid var(--line); border-radius:16px; background:var(--page); color:var(--ink); box-shadow:0 16px 40px rgb(13 35 41/.16) }
+.list a { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:48px; padding:0 12px; border-radius:8px; font-weight:500 }
+.list a:hover { background:var(--hover) }
+.list a[aria-current] { font-weight:600 }
+.list a:focus-visible { outline-offset:-3px }
+@supports selector(:popover-open) {
+  .list { position:absolute; inset:72px 16px auto auto; margin:0 }
+  @media (min-width:768px) { .list { right:max(32px,calc(50% - 528px)) } }
+}
+/* Older browsers cannot open the window; they get the plain list instead. */
+@supports not selector(:popover-open) {
+  .languages { display:none }
+  .top { flex-wrap:wrap }
+  .list { display:flex; flex-wrap:wrap; width:auto; padding:4px; box-shadow:none }
+}
+
+/* Korean breaks between words, Japanese between phrases, in the phone's own fonts. */
+:lang(ko) { font-family:Geist,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif; word-break:keep-all; overflow-wrap:break-word }
+:lang(ja) { font-family:Geist,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif; line-break:strict; word-break:auto-phrase }
+:is(h1,h2):is(:lang(ko),:lang(ja)) { letter-spacing:-.01em }
+h1:lang(ja) { word-break:keep-all }
+@media (max-width:767px) { .hero h1:lang(ja) { font-size:2.25rem; line-height:2.5rem } }
+
 /* The same bar on every page: owner, then the game, then the language. */
 .brand { display:flex; flex-direction:column; margin-right:auto; font-weight:600 }
 .brand a { display:flex; align-items:center; min-height:44px; border-radius:8px }
